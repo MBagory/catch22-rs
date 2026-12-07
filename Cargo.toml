@@ -1,0 +1,31 @@
+[package]
+name = "catch22"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "The catch22 time-series features (CAnonical Time-series CHaracteristics) in Rust"
+license = "Apache-2.0"
+repository = "https://github.com/MBagory/catch22-rs"
+documentation = "https://docs.rs/catch22"
+readme = "README.md"
+keywords = ["time-series", "features", "catch22", "statistics", "signal"]
+categories = ["science", "mathematics", "algorithms"]
+include = ["src/**", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[dependencies]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "warn"

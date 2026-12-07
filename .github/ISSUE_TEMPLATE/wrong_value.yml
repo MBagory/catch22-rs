@@ -1,0 +1,31 @@
+name: Wrong value or failure
+description: A feature returns a different value than expected, or fails on some input
+labels: [bug]
+body:
+  - type: input
+    id: feature
+    attributes:
+      label: Feature
+      placeholder: acf_timescale
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Input series
+      description: The series, or code that generates it.
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Expected and actual values
+      description: The expected value and where it comes from.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Crate version or commit
+    validations:
+      required: true

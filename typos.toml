@@ -1,0 +1,13 @@
+[files]
+extend-exclude = ["LICENSE", "CODE_OF_CONDUCT.md", "*.lock"]
+
+[default.extend-words]
+# The paper's spelling of the name: CAnonical Time-series CHaracteristics
+anonical = "anonical"
+haracteristics = "haracteristics"
+# Long feature names
+ac = "ac"
+mdrmd = "mdrmd"
+rsrangefit = "rsrangefit"
+fmmi = "fmmi"
+tauresrat = "tauresrat"

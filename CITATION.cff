@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use catch22, please cite the paper below. To cite this implementation, use this file's software entry."
+title: "catch22-rs"
+abstract: "The catch22 time-series features in Rust."
+type: software
+authors:
+  - family-names: "Bagory"
+    given-names: "Matthieu"
+license: Apache-2.0
+repository-code: "https://github.com/MBagory/catch22-rs"
+keywords:
+  - time series
+  - features
+  - catch22
+  - Rust
+preferred-citation:
+  type: article
+  title: "catch22: CAnonical Time-series CHaracteristics"
+  authors:
+    - family-names: "Lubba"
+      given-names: "Carl H."
+    - family-names: "Sethi"
+      given-names: "Sarab S."
+    - family-names: "Knaute"
+      given-names: "Philip"
+    - family-names: "Schultz"
+      given-names: "Simon R."
+    - family-names: "Fulcher"
+      given-names: "Ben D."
+    - family-names: "Jones"
+      given-names: "Nick S."
+  journal: "Data Mining and Knowledge Discovery"
+  volume: 33
+  start: 1821
+  end: 1852
+  year: 2019
+  doi: "10.1007/s10618-019-00647-x"

@@ -1,0 +1,3 @@
+msrv = "1.85"
+# The paper's own spelling of catch22's name.
+doc-valid-idents = ["CAnonical", "CHaracteristics", ".."]
