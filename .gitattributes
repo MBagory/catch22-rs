@@ -1,1 +1,2 @@
 * text=auto eol=lf
+tests/reference.json linguist-generated=true -diff

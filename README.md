@@ -4,14 +4,10 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/MBagory/catch22-rs/badge)](https://scorecard.dev/viewer/?uri=github.com/MBagory/catch22-rs)
 [![MSRV](https://img.shields.io/badge/rust-1.85%2B-orange.svg)](Cargo.toml)
-![Status: in progress](https://img.shields.io/badge/status-in%20progress-red)
 
 The **catch22** time-series features (CAnonical Time-series CHaracteristics) in Rust.
 
 catch22 is a set of 22 features, selected from 4,791 candidate features, that describe the shape and dynamics of an evenly sampled series: its distribution, autocorrelation, spectrum, fluctuations and symbolic patterns. The series is z-normalized first, so the features do not depend on its level or scale.
-
-> [!WARNING]
-> **In progress.** The feature names and the `Features` type are defined; the computations are being written, one family at a time, each checked against reference values.
 
 ## Features
 
@@ -48,13 +44,24 @@ catch22 = { git = "https://github.com/MBagory/catch22-rs" }
 ```
 
 ```rust
-use catch22::{Features, NAMES};
+use catch22::NAMES;
 
-let f = Features::default();
-for (name, value) in NAMES.iter().zip(f.as_array()) {
+let series: Vec<f64> = (0..500).map(|i| (f64::from(i) * 0.1).sin()).collect();
+let features = catch22::compute(&series);
+for (name, value) in NAMES.iter().zip(features.as_array()) {
     println!("{name}: {value}");
 }
 ```
+
+- `compute` returns NaN for a feature the series cannot define: all 22 for a constant series, and some for short ones (`rs_range` below 40 values, `dfa` below 79).
+- `compute_masked` returns fixed values there instead (for example 0, or the series length for `acf_first_min`), as catch22's published values do.
+- Both return all NaN for an empty series or one holding a NaN or an infinity.
+
+The series must be evenly sampled. One million values take about 2.5 s on one core (O(n log n)).
+
+## Accuracy
+
+`tests/reference.json` holds reference values for 38 series: 10 generated kinds (noise, AR(1), random walk, sine, sawtooth, logistic map, square wave, spikes, steps, trend) of 100, 1,000 and 10,000 values, and edge cases (short, constant, NaN, large offset, tiny scale). Every feature matches within 1e-9 relative.
 
 ## Citing
 

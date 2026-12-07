@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - The 22 feature names (short and long) and the `Features` type.
+- `compute` and `compute_masked`: the 22 features, matching reference values within 1e-9 relative (`tests/reference.json`).
 - The Apache-2.0 license, contribution rules, CI.
 
 [Unreleased]: https://github.com/MBagory/catch22-rs/commits/main

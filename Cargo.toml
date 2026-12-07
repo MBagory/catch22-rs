@@ -29,3 +29,14 @@ pedantic = { level = "warn", priority = -1 }
 dbg_macro = "warn"
 todo = "warn"
 unwrap_used = "warn"
+# Numerical code: lengths become f64 (exact below 2^53), formulas use one-letter names, and
+# exact float comparisons are intended (ties, constant data).
+cast_precision_loss = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+many_single_char_names = "allow"
+float_cmp = "allow"
+manual_midpoint = "allow"
+
+[dev-dependencies]
+serde_json = "1.0.157"
